@@ -61,7 +61,7 @@ data de recompra = data do pedido + duração do produto (em dias)
 Pré-requisito: Node.js 22.
 
 ```sh
-git clone <url-do-seu-repositorio>
+git clone <https://github.com/vanessaneres30/nature-desafio-4.git>
 cd nature
 bun install        # ou: npm install
 bun run dev        # ou: npm run dev
