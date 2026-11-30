@@ -1,21 +1,64 @@
-# Routes
+# Naturê — Painel de Consultoras
 
-TanStack Start uses **file-based routing**. Every `.tsx` file in this directory
-defines a route. Do **not** create `src/pages/`, `src/routes/_app/index.tsx`, or
-`app/layout.tsx` — those are Next.js / Remix conventions. The only root layout
-is `src/routes/__root.tsx`.
+Aplicativo web para consultoras autônomas de cosméticos organizarem clientes,
+pedidos e lembretes de recompra. A consultora entra com a própria conta,
+cadastra clientes, registra pedidos e vê na tela inicial **para quem ligar
+hoje**, com mensagem de WhatsApp pronta (gerada por IA) para enviar.
 
-## Conventions
+**Autoria:** Vanessa Neres de Souza · 2026 · Todos os direitos reservados
+(veja o arquivo `LICENSE`).
 
-| File | URL |
-| --- | --- |
-| `index.tsx` | `/` |
-| `about.tsx` | `/about` |
-| `users/index.tsx` | `/users` |
-| `users/$id.tsx` | `/users/:id` (dynamic — bare `$`, no curly braces) |
-| `posts/{-$category}.tsx` | `/posts/:category?` (optional segment) |
-| `files/$.tsx` | `/files/*` (splat — read via `_splat` param, never `*`) |
-| `_layout.tsx` | layout route (renders children via `<Outlet />`) |
-| `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
+## O que o app faz
 
-`routeTree.gen.ts` is auto-generated. Don't edit it by hand.
+- **Login por consultora** — e-mail e senha ou Google. Cada consultora vê
+  somente as próprias clientes e pedidos (isolamento no banco por RLS).
+- **Cadastro de clientes** — nome, WhatsApp e observações, com busca.
+- **Registro de pedidos** — produto, data, valor e "dura quantos dias", que
+  define a data do lembrete de recompra.
+- **Painel "Ligar hoje"** — contagem grande de quem precisa repor hoje ou está
+  atrasada, mais a lista dos próximos 7 dias.
+- **Mensagem de WhatsApp com IA** — botão que escreve uma mensagem curta e
+  calorosa em português, editável antes de enviar.
+- **Perfil** — nome e telefone da consultora, e sair da conta.
+- **Funciona no celular, tablet e computador**, e pode ser instalado na tela
+  inicial do Android (Chrome) e do iPhone (Safari).
+
+## Como rodar
+
+```sh
+npm install
+npm run dev
+```
+
+Abra `http://localhost:8080`.
+
+O app precisa de um backend (banco de dados, autenticação e armazenamento) e
+de uma chave de IA. As variáveis ficam em `.env` (banco) e no ambiente do
+servidor (chave de IA). Sem elas, o cadastro e o login não funcionam.
+
+## Estrutura
+
+```
+src/
+  routes/
+    __root.tsx                 cabeçalho do site, fontes, metadados
+    index.tsx                  página inicial (apresentação)
+    auth.tsx                   entrar / criar conta
+    _authenticated/
+      route.tsx                proteção de sessão
+      painel.tsx               painel: Hoje, Clientes, Pedidos, Perfil
+  lib/
+    store.ts                   acesso aos dados (clientes, pedidos, perfil)
+    ai-message.functions.ts    geração da mensagem de WhatsApp com IA
+  integrations/                clientes de autenticação e banco
+public/
+  manifest.webmanifest         instalação como aplicativo
+supabase/                      configuração do backend
+drizzle/                       migrações do banco
+LICENSE                        direitos autorais
+```
+
+## Tecnologias
+
+React 19 · TypeScript · TanStack Start · Tailwind CSS 4 · Supabase (banco,
+autenticação e armazenamento) · IA via gateway.
